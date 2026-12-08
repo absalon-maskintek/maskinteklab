@@ -1,0 +1,24 @@
+[
+    {
+        "id": "b2562c38ec7491d5",
+        "type": "function",
+        "z": "b00195e4bb4e4193",
+        "name": "update Cursors",
+        "func": "\nmsg = {};\n\nlet visibleA = flow.get('cursorAvisible');\nlet cursorA = flow.get('cursorA');\n\nlet visibleB = flow.get('cursorBvisible');\nlet cursorB = flow.get('cursorB');\n\nif (cursorA === undefined) {\n    cursorA = 0;\n    visibleA = false;\n}\n\nif (cursorB === undefined) {\n    cursorB = 0;\n    visibleB = false;\n}\n\nlet opacityA = 0;\nlet opacityB = 0;\n\nif (visibleA) {\n    opacityA = 1;\n}\n\nif (visibleB) {\n    opacityB = 1;\n}\n\nmsg.ui_update = {\n    chartOptions: {\n        series: [\n            {\n                name: \"Cursor A\",\n                type: \"line\",\n                lineStyle: {\n                    color: \"red\"\n                },\n                itemStyle: {\n                    color: \"red\"\n                },\n                markLine: {\n                    symbol: \"none\",\n                    precision: 4,\n                    label: {\n                        show: visibleA\n                    },\n                    data: [\n                        {\n                            name: \"Cursor A\",\n                            yAxis: cursorA,\n                            lineStyle: {\n                                color: \"red\",\n                                width: 2,\n                                opacity: opacityA,\n                                type: \"dashed\"\n                            }\n                        }\n                    ]\n                }\n            },\n            {\n                name: \"Cursor B\",\n                type: \"line\",\n                lineStyle: {\n                    color: \"blue\"\n                },\n                itemStyle: {\n                    color: \"blue\"\n                },\n                markLine: {\n                    symbol: \"none\",\n                    precision: 4,\n                    label: {\n                        show: visibleB\n                    },\n                    data: [\n                        {\n                            name: \"Cursor B\",\n                            yAxis: cursorB,\n                            lineStyle: {\n                                color: \"blue\",\n                                width: 2,\n                                opacity: opacityB,\n                                type: \"dashed\"\n                            }\n                        }\n                    ]\n                }\n            }\n        ]\n    }\n};\n\nreturn msg;\n",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 280,
+        "y": 380,
+        "wires": [
+            [
+                "9b6190cd001a0a07",
+                "94df2971f855a2d8",
+                "3f47513b7b220fc7"
+            ]
+        ]
+    }
+]
